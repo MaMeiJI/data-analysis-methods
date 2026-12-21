@@ -1,0 +1,12 @@
+__pycache__/
+.work/
+学生包/
+student_package/
+*.csv
+*.npy
+*.npz
+*.pt
+*.pth
+*.png
+*.txt
+!requirements.txt
