@@ -59,3 +59,15 @@ eval.py 自动发现特征，缺少部分缓存时将改变候选集合。完整
     python compare.py
 
 保留训练产生的所有检查点。export2.py 对五组末三个检查点做凸组合并校验 submission_v2.csv。compare.py 输出各阶段及切换子组的误差，生成 oil.png。不同硬件、数值库和权重版本可能影响末位数字。
+
+## 补充实验
+
+在各实验目录完成上文的数据准备后运行。输出仅保存在本地。
+
+|目录|命令|结果|
+|---|---|---|
+|titanic|python diagnostics.py|10次分层五折消融、177个参数的中心差分、投票分组与距离权重对照，输出 splits.png|
+|vision|python transitions.py|基于 .work/data.npz 与 .work/predictions.npz 统计三组类别、预测变化与配对重采样区间，输出 classes.png|
+|oil|python risks.py|使用已保存的15个检查点残差和验证标签，比较分位误差与模式切换，输出 cases.png|
+
+diagnostics.py 会导入并运行原始脚本，重新生成同名结果。请在新的实验副本中执行。油温组合采用默认数值库线程设置，优化权重的末位可能随平台略有变化。
